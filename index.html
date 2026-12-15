@@ -3,583 +3,241 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nurjahan Sultana · Medical AI Researcher &amp; Educator</title>
-<meta name="description" content="Nurjahan Sultana, final-year PhD researcher in Medical AI at Manchester Metropolitan University. First author at CVPR 2026 and MICCAI 2025, university educator, and advocate for women in AI. Building trustworthy AI for population health and wellbeing.">
-<meta property="og:title" content="Nurjahan Sultana · Medical AI for Population Health">
-<meta property="og:description" content="Researcher and educator passionate about building medical AI that works in every clinic, on every device, for every community.">
+<title>Nurjahan Sultana · Medical AI Researcher</title>
+<meta name="description" content="Nurjahan Sultana, Medical AI Researcher. Final-year PhD at Manchester Metropolitan University working on domain adaptation for medical imaging.">
+<meta property="og:title" content="Nurjahan Sultana · Medical AI Researcher">
 <meta property="og:image" content="img/cvpr2026.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#faf7f2; --paper:#fff; --ink:#16151a; --muted:#5d5a63; --line:#e7e1d8;
-  --accent:#c8323c; --accent-soft:#fbe9e7; --deep:#1d2340; --gold:#e3a33b;
-  --plum:#3b1c4a; --teal:#1f7a6d; --teal-soft:#e3f2ef;
-  --radius:18px; --max:1140px;
-}
+:root{--side:#2c3e4a;--side-text:#e6ecef;--side-muted:#a9b6bd;--ink:#1f1f22;--muted:#6b6f75;--line:#e4e6e8;--accent:#2c6e91}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{overflow-x:hidden;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+body{font-family:Inter,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
 img{max-width:100%;display:block}
-a{color:inherit}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;letter-spacing:-.01em}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-section{padding:96px 0}
-.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:18px}
-h2 em{color:var(--accent);font-style:italic;font-weight:500}
-.lead{font-size:1.15rem;color:var(--muted);max-width:700px}
-.tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-bottom:14px}
+.page{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
 
-/* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.86);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
-nav.scrolled{border-color:var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
-.logo{font-family:Fraunces,serif;font-weight:700;font-size:1.25rem;text-decoration:none}
-.logo span{color:var(--accent)}
-.links{display:flex;gap:26px;list-style:none}
-.links a{text-decoration:none;font-size:.92rem;font-weight:500;color:var(--muted);transition:color .2s}
-.links a:hover{color:var(--accent)}
-.menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+/* sidebar */
+aside{background:var(--side);color:var(--side-text);padding:40px 30px}
+aside .inner{position:sticky;top:40px;max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:thin}
+aside img.me{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:42% 40%;border-radius:6px;margin-bottom:26px}
+aside h4{font-size:1.05rem;font-weight:400;color:#fff;margin:24px 0 8px}
+aside h4:first-of-type{margin-top:0}
+aside p,aside li{font-size:.88rem;color:var(--side-text);margin-bottom:8px;line-height:1.45}
+aside ul{list-style:none}
+aside a{color:var(--side-text);word-break:break-word}
+aside a:hover{color:#fff}
+aside .lbl{color:var(--side-muted)}
+aside nav a{display:block;font-size:.88rem;padding:3px 0;color:var(--side-muted)}
+aside nav a:hover{color:#fff;text-decoration:none}
 
-/* hero */
-.hero{padding:64px 0 90px;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-.hero .wrap>*{min-width:0}
-.badge{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);padding:7px 15px 7px 10px;border-radius:99px;font-size:.86rem;font-weight:500;margin-bottom:24px}
-.dot{width:9px;height:9px;border-radius:50%;background:#2fb36b;flex:none;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,179,107,.6)}70%{box-shadow:0 0 0 10px rgba(47,179,107,0)}100%{box-shadow:0 0 0 0 rgba(47,179,107,0)}}
-.hero .name{font-size:1rem;font-weight:600;letter-spacing:.04em;margin-bottom:10px;color:var(--muted)}
-.hero h1{font-size:clamp(2.5rem,5.6vw,4.3rem);margin-bottom:22px}
-.hero h1 em{font-style:italic;color:var(--accent);font-weight:500}
-.rotator{display:inline-block;border-bottom:3px solid var(--gold);transition:opacity .25s}
-.hero p.sub{font-size:1.18rem;color:var(--muted);max-width:570px;margin-bottom:32px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:99px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--ink);color:#fff;box-shadow:0 8px 24px -10px rgba(22,21,26,.5)}
-.btn-primary:hover{background:var(--accent)}
-.btn-ghost{border:1.5px solid var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:#fff}
-.hero-photo{position:relative}
-.hero-photo img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;object-position:38% center;box-shadow:0 30px 60px -25px rgba(29,35,64,.45)}
-.float{position:absolute;background:var(--paper);border-radius:14px;padding:12px 16px;box-shadow:0 14px 34px -14px rgba(0,0,0,.3);font-size:.85rem;font-weight:600;display:flex;gap:10px;align-items:center;animation:bob 5s ease-in-out infinite}
-.float small{display:block;font-weight:400;color:var(--muted);font-size:.76rem}
-.float .ic{font-size:1.4rem}
-.f1{left:-28px;bottom:70px}.f2{right:-18px;top:40px;animation-delay:1.5s}.f3{right:-10px;bottom:-14px;animation-delay:3s}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.blob{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1}
-.b1{background:#f7b8a8;top:-160px;right:-120px}.b2{background:#f5d48f;bottom:-240px;left:-180px;opacity:.25}
+/* main */
+main{padding:56px 64px 40px;max-width:900px}
+h1{font-size:2.7rem;font-weight:400;letter-spacing:-.01em;line-height:1.15}
+.headline{font-size:1.15rem;margin-top:8px}
+.location{color:#9aa0a6;margin-top:4px}
+section{margin-top:44px;scroll-margin-top:20px}
+h2{font-size:1.55rem;font-weight:400;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h3{font-size:1.05rem;font-weight:500;margin-bottom:2px}
+p{margin-bottom:12px}
+.muted{color:var(--muted)}
+.small{font-size:.92rem}
 
-/* stats */
-.stats{background:var(--deep);color:#fff;padding:44px 0}
-.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;text-align:center}
-.stat b{font-family:Fraunces,serif;font-size:2.2rem;display:block;line-height:1.1}
-.stat span{font-size:.84rem;opacity:.75}
+.pub{margin-bottom:22px}
+.pub .venue{font-size:.8rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.pub .authors{color:var(--muted);font-size:.92rem}
+.pub .desc{font-size:.95rem;margin:4px 0}
+.pub .lnk{font-size:.88rem}
+.pub .lnk a{margin-right:14px}
+.note{display:inline-block;font-size:.78rem;background:#e8f1f6;color:var(--accent);padding:1px 8px;border-radius:3px;margin-right:6px;font-weight:500}
 
-/* mission */
-.mission .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center}
-.mission p{color:#33313a;margin-bottom:16px}
-.mission-visual{background:var(--teal);color:#fff;border-radius:28px;padding:44px;position:relative;overflow:hidden}
-.mission-visual:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.07);right:-90px;top:-90px}
-.mission-visual h3{font-size:1.7rem;margin-bottom:22px;position:relative}
-.chain{list-style:none;position:relative}
-.chain li{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-top:1px solid rgba(255,255,255,.18)}
-.chain li:first-child{border-top:0}
-.chain .n{font-family:Fraunces,serif;font-size:1.5rem;color:var(--gold);line-height:1.1;min-width:28px}
-.chain b{display:block}
-.chain span{opacity:.82;font-size:.93rem}
-blockquote{font-family:Fraunces,serif;font-size:1.45rem;line-height:1.4;border-left:4px solid var(--accent);padding-left:22px;margin:26px 0;color:var(--deep)}
+.item{margin-bottom:22px}
+.item .when{color:var(--muted);font-size:.9rem}
+.item ul{margin:6px 0 0 18px;font-size:.95rem;color:#333}
+.item li{margin-bottom:2px}
+.org{font-size:1rem;margin:18px 0 4px}
 
-/* innovation */
-.innov{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.innov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:40px 0 56px}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:var(--bg);position:relative;transition:transform .25s,box-shadow .25s}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(0,0,0,.25)}
-.card .ic{font-size:1.8rem;margin-bottom:10px}
-.card h3{font-size:1.22rem;margin-bottom:8px}
-.card p{font-size:.94rem;color:var(--muted)}
-.card a.more{display:inline-block;margin-top:12px;font-size:.88rem;font-weight:600;color:var(--accent);text-decoration:none}
-.pubs{display:flex;flex-direction:column;gap:18px}
-.pub{display:grid;grid-template-columns:160px 1fr;gap:28px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:border-color .25s,transform .25s}
-.pub:hover{border-color:var(--accent);transform:translateX(4px)}
-.venue{font-family:Fraunces,serif;font-weight:700;font-size:1.5rem;color:var(--accent);line-height:1.1}
-.venue small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:.8rem;color:var(--muted);margin-top:6px}
-.pub h3{font-size:1.22rem;margin-bottom:6px}
-.pub .authors{font-size:.92rem;color:var(--muted);margin-bottom:10px}
-.pub .authors b{color:var(--ink)}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{font-size:.8rem;font-weight:600;padding:5px 12px;border-radius:99px;border:1px solid var(--line);text-decoration:none;transition:all .2s;background:var(--paper)}
-a.pill:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.pill.hl{background:var(--gold);border-color:var(--gold);color:#2b1d05}
-.note{margin-top:22px;font-size:.92rem;color:var(--muted)}
-.note a{color:var(--accent);font-weight:600}
-
-/* teaching */
-.teach-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-top:40px}
-.teach-main{background:var(--deep);color:#fff;border-radius:24px;padding:40px}
-.teach-main .tag{background:rgba(227,163,59,.18);color:var(--gold)}
-.teach-main h3{font-size:1.8rem;margin-bottom:10px}
-.teach-main p{color:rgba(255,255,255,.8);margin-bottom:20px}
-.ticks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
-.ticks li{font-size:.93rem;display:flex;gap:10px;color:rgba(255,255,255,.92)}
-.ticks li:before{content:"✓";color:var(--gold);font-weight:700}
-.feedback{background:var(--accent-soft);border-radius:24px;padding:36px;display:flex;flex-direction:column;justify-content:center}
-.feedback .big{font-family:Fraunces,serif;font-size:3.4rem;line-height:1;color:var(--accent)}
-.feedback h3{font-size:1.4rem;margin:10px 0 8px}
-.feedback p{color:#4a3e3e;font-size:.95rem}
-.teach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
-.teach{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
-.teach h3{font-size:1.15rem;margin-bottom:8px}
-.teach p{color:var(--muted);font-size:.92rem;flex:1}
-.teach .meta{font-size:.83rem;font-weight:600;margin-top:12px}
-.teach a{margin-top:12px;font-size:.88rem;font-weight:600;color:var(--accent);text-decoration:none}
-.philosophy{margin-top:30px;font-family:Fraunces,serif;font-size:1.3rem;font-style:italic;color:var(--deep);text-align:center;max-width:760px;margin-left:auto;margin-right:auto}
-
-/* women */
-.women{background:linear-gradient(135deg,var(--plum),#5a2547 60%,var(--accent));color:#fff;border-radius:32px;margin:0 24px;padding:90px 0}
-.women .eyebrow{color:var(--gold)}
-.women h2{color:#fff}
-.women h2 em{color:#ffd9a0}
-.women .lead{color:rgba(255,255,255,.82)}
-.women-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px;align-items:center}
-.women-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.women-photos img{border-radius:16px;height:230px;width:100%;object-fit:cover}
-.women-photos img:first-child{grid-column:span 2;height:280px}
-.wlist{list-style:none}
-.wlist li{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.16);display:flex;gap:16px}
-.wlist .ic{font-size:1.5rem}
-.wlist b{display:block;font-size:1.05rem}
-.wlist span{color:rgba(255,255,255,.75);font-size:.92rem}
-.women blockquote{color:#fff;border-color:var(--gold);font-size:1.6rem;margin-top:34px}
-
-/* now */
-.now-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
-.card.secure{background:var(--deep);color:#fff;border-color:var(--deep)}
-.card.secure p{color:rgba(255,255,255,.75)}
-.card.secure .tag{background:rgba(227,163,59,.18);color:var(--gold)}
-.lock{position:absolute;top:22px;right:22px;font-size:1.2rem;opacity:.8}
-
-/* timeline */
-.journey{background:linear-gradient(180deg,var(--bg),#f3eee6)}
-.timeline{position:relative;margin-top:48px;padding-left:34px}
-.timeline:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--gold))}
-.tl{position:relative;margin-bottom:32px}
-.tl:before{content:"";position:absolute;left:-31px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--accent)}
-.tl.big:before{background:var(--accent)}
-.tl .when{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.tl h3{font-size:1.18rem;margin:2px 0 4px}
-.tl p{color:var(--muted);font-size:.95rem;max-width:740px}
-
-/* gallery */
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px;margin-top:40px}
-.g{position:relative;border-radius:16px;overflow:hidden;cursor:zoom-in;background:#ddd}
-.g img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.g:hover img{transform:scale(1.06)}
-.g figcaption{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(10,10,20,.82));color:#fff;font-size:.86rem;font-weight:500}
-.g figcaption small{display:block;opacity:.75;font-weight:400;font-size:.76rem}
-.w2{grid-column:span 2}.h2{grid-row:span 2}
-.lightbox{position:fixed;inset:0;background:rgba(10,10,18,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:30px;flex-direction:column;gap:14px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.photos figure{cursor:zoom-in}
+.photos img{width:100%;height:170px;object-fit:cover;border-radius:4px}
+.photos figcaption{font-size:.82rem;color:var(--muted);margin-top:5px}
+.lightbox{position:fixed;inset:0;background:rgba(15,15,20,.9);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:30px;z-index:50}
 .lightbox.open{display:flex}
-.lightbox img{max-height:82vh;border-radius:12px}
-.lightbox p{color:#fff;font-size:.95rem;text-align:center}
-.lb-close{position:absolute;top:18px;right:26px;color:#fff;font-size:2.2rem;background:none;border:0;cursor:pointer}
+.lightbox img{max-height:84vh;border-radius:6px}
+.lightbox p{color:#fff;font-size:.92rem}
+.lightbox button{position:absolute;top:14px;right:22px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
+footer{margin-top:50px;color:#9aa0a6;font-size:.85rem}
 
-/* service + skills */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:10px}
-.list{list-style:none}
-.list li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start;font-size:.97rem}
-.list li .ic{font-size:1.2rem;line-height:1.5}
-.list li b{display:block}
-.list li span.s{color:var(--muted);font-size:.9rem}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{background:var(--paper);border:1px solid var(--line);padding:8px 15px;border-radius:99px;font-size:.88rem;font-weight:500}
-.skill-group{margin-bottom:24px}
-.skill-group h3{font-family:Inter,sans-serif;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-
-/* contact */
-.contact{background:var(--deep);color:#fff;text-align:center;border-radius:32px;margin:0 24px 60px;padding:90px 24px}
-.contact h2{color:#fff}
-.contact .lead{color:rgba(255,255,255,.75);margin:0 auto 34px}
-.contact .btn-primary{background:var(--accent)}
-.contact .btn-primary:hover{background:#fff;color:var(--ink)}
-.socials{display:flex;justify-content:center;gap:14px;margin-top:34px;flex-wrap:wrap}
-.socials a{display:flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid rgba(255,255,255,.25);border-radius:99px;text-decoration:none;font-size:.9rem;font-weight:500;transition:background .2s}
-.socials a:hover{background:rgba(255,255,255,.12)}
-.socials svg{width:18px;height:18px;fill:currentColor}
-footer{text-align:center;font-size:.85rem;color:var(--muted);padding:0 0 40px}
-
-.love-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
-.love{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .25s,box-shadow .25s}
-.love:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:0 18px 40px -22px rgba(0,0,0,.25)}
-.love .ic{font-size:1.8rem;margin-bottom:10px}
-.love p{font-size:.97rem;color:#3a3840}
-@media (max-width:960px){.love-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.love-grid{grid-template-columns:1fr}}
-
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
-
-@media (max-width:960px){
-  .hero .wrap,.mission .wrap,.two,.teach-hero,.women-grid{grid-template-columns:1fr}
-  .hero-photo{max-width:440px;margin:0 auto}
-  .now-grid{grid-template-columns:1fr 1fr}
-  .innov-grid,.teach-grid{grid-template-columns:1fr}
-  .stats .wrap{grid-template-columns:repeat(3,1fr)}
-  .gallery{grid-template-columns:1fr 1fr}
-  .links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px 24px;gap:16px;border-bottom:1px solid var(--line)}
-  .links.open{display:flex}
-  .menu-btn{display:block}
+@media (max-width:900px){
+  .page{grid-template-columns:1fr}
+  aside{order:2;padding:32px 24px}
+  aside .inner{position:static;max-height:none}
+  aside img.me{max-width:260px}
+  aside nav{display:none}
+  main{padding:36px 24px}
+  h1{font-size:2.1rem}
+  .photos{grid-template-columns:1fr 1fr}
 }
-@media (max-width:600px){
-  section{padding:70px 0}
-  .now-grid,.ticks{grid-template-columns:1fr}
-  .stats .wrap{grid-template-columns:1fr 1fr}
-  .pub{grid-template-columns:1fr;gap:10px}
-  .gallery{grid-template-columns:1fr;grid-auto-rows:240px}
-  .w2,.h2{grid-column:auto;grid-row:auto}
-  .f1{left:-6px}.f2{right:-6px}.f3{display:none}
-  .women,.contact{margin:0 12px;border-radius:24px}
-  .teach-main,.feedback,.mission-visual{padding:28px}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="page">
 
-<nav id="nav">
-  <div class="wrap">
-    <a href="#top" class="logo">Nurjahan Sultana<span>.</span></a>
-    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
-    <ul class="links">
-      <li><a href="#mission">Mission</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#teaching">Teaching</a></li>
-      <li><a href="#women">Community</a></li>
-      <li><a href="#journey">Journey</a></li>
-      <li><a href="#moments">Moments</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
+<aside>
+ <div class="inner">
+  <img class="me" src="img/cvpr2026.jpg" alt="Nurjahan Sultana presenting at CVPR 2026">
 
-<header class="hero" id="top">
-  <div class="blob b1"></div><div class="blob b2"></div>
-  <div class="wrap">
-    <div>
-      <div class="badge"><span class="dot"></span>Final-year PhD · Thesis submission December 2026</div>
-      <p class="name">NURJAHAN SULTANA · RESEARCHER · EDUCATOR · LIFELONG LEARNER</p>
-      <h1>Medical AI that works for <em>every</em> <span class="rotator" id="rot">community.</span></h1>
-      <p class="sub">I'm a PhD researcher in Medical AI at Manchester Metropolitan University. I build deep-learning methods that stay reliable across hospitals, devices and patient populations. I love what I do, and my long-term goal is <b>healthier populations and better wellbeing for everyone</b>.</p>
-      <div class="cta">
-        <a href="#research" class="btn btn-primary">Explore my research →</a>
-        <a href="#contact" class="btn btn-ghost">Say hello</a>
+  <h4>Contact</h4>
+  <p><a href="mailto:nurjahan.sultana@stu.mmu.ac.uk">nurjahan.sultana@stu.mmu.ac.uk</a></p>
+  <p><a href="https://www.linkedin.com/in/nurjahan-s-442143257/" target="_blank" rel="noopener">LinkedIn</a> <span class="lbl">·</span>
+     <a href="https://scholar.google.com/citations?user=l7eCRLkAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><br>
+     <a href="https://github.com/onee2505" target="_blank" rel="noopener">GitHub</a> <span class="lbl">·</span>
+     <a href="https://orcid.org/0009-0006-7775-1285" target="_blank" rel="noopener">ORCID</a></p>
+
+  <nav>
+   <h4>On this page</h4>
+   <a href="#summary">Summary</a><a href="#research">Research</a><a href="#teaching">Teaching</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#photos">Photos</a>
+  </nav>
+
+  <h4>Top Skills</h4>
+  <ul><li>Medical Image Analysis</li><li>Computer Vision, Deep Learning</li><li>Domain Adaptation</li><li>Python, PyTorch, R</li><li>Git &amp; GitHub, Google Colab</li><li>Biostatistics</li></ul>
+
+  <h4>Certifications</h4>
+  <ul><li>Regression Analysis Fundamentals</li><li>Computer Vision Essential Training: Deep Learning for Image Classification</li><li>Comprehensive Training in Public Health, Epidemiology and Biostatistics</li><li>Clinical Dermatoscopy Training, Skin Cancer Symposium 2024</li></ul>
+
+  <h4>Honors-Awards</h4>
+  <ul><li>CVPR 2025 · Women in Computer Vision (WiCV) Full Travel Grant (US$1,800)</li><li>Oral presentation, WiCV @ CVPR 2025</li></ul>
+
+  <h4>Talks</h4>
+  <ul><li>Invited research talk, University of Leeds</li><li>Invited panellist, IEEE Women in Engineering</li></ul>
+
+  <h4>Peer Review</h4>
+  <ul><li>IEEE TMI · IEEE JBHI · IEEE Access</li><li>MICCAI · CVPR · WACV · NeurIPS workshops</li><li class="lbl">ResearcherID NAZ-4138-2025</li></ul>
+ </div>
+</aside>
+
+<main>
+  <h1>Nurjahan Sultana</h1>
+  <p class="headline">Medical AI Researcher</p>
+  <p class="muted small" style="margin-top:2px">Final-year PhD in Computer Vision &amp; Medical AI · First author at CVPR 2026 &amp; MICCAI 2025 · University Educator</p>
+  <p class="location">Manchester, United Kingdom</p>
+
+  <section id="summary">
+    <h2>Summary</h2>
+    <p>I am a final-year PhD researcher at Manchester Metropolitan University, developing deep-learning methods for reliable skin-cancer detection. My research focuses on domain adaptation and real-world generalisation, so that medical AI models perform consistently across datasets, imaging devices and clinical settings.</p>
+    <p>I came to this field through data and public health. I hold an MSc in Data Science with Distinction and have training in statistics, epidemiology and biostatistics. My long-term aim is to contribute to <b>population health and wellbeing</b> through medical AI that is trustworthy and works for the people who need it.</p>
+    <p>I teach mathematics, statistics and programming at university level, mentor MSc students, and review for IEEE journals and leading vision and medical-imaging venues. I enjoy collaborative work and learning new methods as each project requires.</p>
+    <p class="muted small"><b>Currently:</b> submitting my PhD thesis (December 2026), working as a researcher on a UK government-funded defence and national-security AI project (details confidential), and teaching.</p>
+  </section>
+
+  <section id="research">
+    <h2>Research &amp; Publications</h2>
+    <p class="muted">Interests: medical image analysis · domain adaptation and generalisation · multimodal learning · biostatistics · public health</p>
+
+    <div class="pub">
+      <div class="venue">CVPR 2026 · Main Conference</div>
+      <h3>CoFiDA-M: Concept-Aware Feature Modulation for Cross-Domain Adaptation with Image-Only Inference</h3>
+      <div class="authors"><b>Nurjahan Sultana</b>, Moi Hoon Yap, Xinqi Fan, Wenqi Lu. Proc. IEEE/CVF CVPR, 2026, pp. 15060–15069.</div>
+      <p class="desc">A teacher–student framework that uses clinical concepts during training and needs only the image at deployment.</p>
+      <div class="lnk"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Sultana_CoFiDA-M_Concept-Aware_Feature_Modulation_for_Cross-Domain_Adaptation_with_Image-Only_Inference_CVPR_2026_paper.html" target="_blank" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2605.31591" target="_blank" rel="noopener">arXiv</a></div>
+    </div>
+
+    <div class="pub">
+      <div class="venue">MICCAI 2025</div>
+      <h3>Selective Alignment Transfer for Domain Adaptation in Skin Lesion Analysis</h3>
+      <div class="authors"><b>Nurjahan Sultana</b>, Wenqi Lu, Xinqi Fan, Moi Hoon Yap. MICCAI 2025, Springer LNCS.</div>
+      <p class="desc">Class-wise feature re-weighting that keeps diagnostic cues while aligning dermoscopic and clinical images.</p>
+      <div class="lnk"><a href="https://doi.org/10.1007/978-3-032-04978-0_57" target="_blank" rel="noopener">DOI</a></div>
+    </div>
+
+    <div class="pub">
+      <div class="venue">CVPR 2025 · WiCV Workshop</div>
+      <h3>Domain Adaptation for Skin Lesion: Evaluating Real-World Generalisation</h3>
+      <div class="authors"><b>Nurjahan Sultana</b>, Wenqi Lu, Xinqi Fan, Moi Hoon Yap. Proc. CVPR Workshops, 2025.</div>
+      <p class="desc">A systematic study of how skin-lesion models generalise from dermoscopic to clinical images.</p>
+      <div class="lnk"><span class="note">Oral presentation</span><span class="note">US$1,800 full travel grant</span><a href="https://doi.org/10.1109/CVPRW67362.2025.00328" target="_blank" rel="noopener">DOI</a></div>
+    </div>
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <div class="item">
+      <div class="when">Jan 2025 – present</div>
+      <div>
+        <h3>Lecturer (lectures &amp; tutorials): Foundation Mathematics 1 &amp; 2</h3>
+        <ul>
+          <li>Independently teach a group of about 100 students: functions, algebra, trigonometry, differentiation and integration</li>
+          <li>Design my own lectures and tutorial materials, with individual and team exercises</li>
+          <li>Mark examination scripts and give written feedback</li>
+          <li>Manage the class, attendance, student queries and reference letters</li>
+          <li>Very positive feedback from students</li>
+        </ul>
       </div>
     </div>
-    <div class="hero-photo reveal">
-      <img src="img/cvpr2026.jpg" alt="Nurjahan presenting her CoFiDA-M poster at CVPR 2026 in Denver">
-      <div class="float f1"><span class="ic">🏔️</span><div>CVPR 2026<small>First author · Main conference</small></div></div>
-      <div class="float f2"><span class="ic">🎤</span><div>Oral presenter<small>WiCV @ CVPR 2025</small></div></div>
-      <div class="float f3"><span class="ic">🏆</span><div>US$1,800<small>Full travel grant</small></div></div>
+    <div class="item">
+      <div class="when">2026</div>
+      <div>
+        <h3>Lab Co-Lead: Statistical Method Analysis (BSc)</h3>
+        <ul><li>Co-lead the lab for about 150 students. <a href="https://github.com/onee2505/Statistical-Method-Analysis-Bachelor" target="_blank" rel="noopener">Materials on GitHub</a></li></ul>
+      </div>
     </div>
-  </div>
-</header>
+    <div class="item">
+      <div class="when">2026</div>
+      <div>
+        <h3>Teaching Assistant: Computational Thinking &amp; Coding, Python (BSc)</h3>
+        <ul><li>Lab tutorials for a 30-credit first-year module. <a href="https://github.com/onee2505/Computational-Thinking-and-Coding-Python-" target="_blank" rel="noopener">Materials on GitHub</a></li></ul>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">Sep – Dec 2024</div>
+      <div>
+        <h3>Teaching Assistant: Computational Mathematics &amp; Statistics, R (MSc Data Science)</h3>
+        <ul><li>Supported students with statistics and R, and marked coursework. I also mentor MSc students on their research projects.</li></ul>
+      </div>
+    </div>
+  </section>
 
-<div class="stats">
-  <div class="wrap">
-    <div class="stat"><b>2×</b><span>CVPR first author<br>(2025 oral · 2026 main)</span></div>
-    <div class="stat"><b>MICCAI</b><span>2025 first author</span></div>
-    <div class="stat"><b>$1,800</b><span>WiCV full travel grant</span></div>
-    <div class="stat"><b>250+</b><span>students taught &amp; supported</span></div>
-    <div class="stat"><b>10+</b><span>verified peer reviews (IEEE &amp; top venues)</span></div>
-  </div>
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="item"><div class="when">Dec 2026 – present</div><h3>Researcher: UK Defence &amp; National Security AI Project</h3><p class="muted small">Government-funded applied machine-learning research within a university team. Details are confidential.</p></div>
+    <div class="item"><div class="when">Apr 2025 – present</div><h3>Academic Peer Reviewer</h3><p class="muted small">IEEE TMI, IEEE JBHI, IEEE Access, MICCAI, CVPR, WACV and NeurIPS workshops. Review areas: medical image analysis, domain adaptation, explainable AI, generative and multimodal learning.</p></div>
+    <div class="item"><div class="when">Mar 2024 – May 2024</div><h3>Research Assistant, Manchester Metropolitan University</h3><p class="muted small">Analysed and annotated MRI, CT and ultrasound images for cervical dystonia research, working with researchers to refine imaging criteria and annotation guidelines.</p></div>
+    <div class="item"><div class="when">Apr 2019 – Apr 2024</div><h3>Business Research Analyst, SAR Deals, Manchester</h3><p class="muted small">Analysed sales, pricing and market data, built interactive dashboards, and presented monthly reports and recommendations to stakeholders.</p></div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="item"><h3>Manchester Metropolitan University</h3><p class="small">Doctor of Philosophy, Computer Vision and Medical AI · (January 2024 – January 2027)<br><span class="muted">Thesis submission December 2026</span></p></div>
+    <div class="item"><h3>Manchester Metropolitan University</h3><p class="small">MSc Data Science, with Distinction · (September 2022 – December 2023)</p></div>
+  </section>
+
+  <section id="photos">
+    <h2>Photos</h2>
+    <div class="photos">
+      <figure><img src="img/wicv_cvpr2025_oral.jpg" alt="" loading="lazy"><figcaption>Oral talk, WiCV @ CVPR 2025</figcaption></figure>
+      <figure><img src="img/miccai2025.jpg" alt="" loading="lazy"><figcaption>Poster, MICCAI 2025</figcaption></figure>
+      <figure><img src="img/cvprposter2026.jpg" alt="" loading="lazy"><figcaption>Poster, CVPR 2026</figcaption></figure>
+      <figure><img src="img/leeds_talk.jpg" alt="" loading="lazy" style="object-position:center 30%"><figcaption>Invited talk, University of Leeds</figcaption></figure>
+      <figure><img src="img/wie_pannelist.jpg" alt="" loading="lazy" style="object-position:center 60%"><figcaption>IEEE Women in Engineering panel</figcaption></figure>
+      <figure><img src="img/wicvorganiser_nashville.jpg" alt="" loading="lazy"><figcaption>WiCV @ CVPR 2025, Nashville</figcaption></figure>
+      <figure><img src="img/10th_isic_collaboration_south_korea.jpg" alt="" loading="lazy"><figcaption>ISIC community, MICCAI 2025</figcaption></figure>
+      <figure><img src="img/daejeon_miccai2025_main_conf.jpg" alt="" loading="lazy"><figcaption>MICCAI 2025, Daejeon</figcaption></figure>
+      <figure><img src="img/skin_cancer_symposium_training_2024.jpg" alt="" loading="lazy"><figcaption>Skin Cancer Symposium 2024</figcaption></figure>
+    </div>
+  </section>
+
+  <footer>© 2026 Nurjahan Sultana · Manchester, United Kingdom</footer>
+</main>
 </div>
 
-
-<!-- PASSION -->
-<section class="passion" style="padding:80px 0 0">
-  <div class="wrap">
-    <p class="eyebrow">What I love about this work</p>
-    <h2>The moments that keep me <em>going</em>.</h2>
-    <div class="love-grid">
-      <div class="love reveal"><div class="ic">💡</div><p>When a model that failed on a new hospital's images <b>finally works</b> after weeks of trying ideas.</p></div>
-      <div class="love reveal"><div class="ic">🙌</div><p>When a student who “can't do maths” says <b>“oh, I get it now!”</b> in the middle of a tutorial.</p></div>
-      <div class="love reveal"><div class="ic">📚</div><p>Learning something new every week, whether it's a paper, a tool or a clinician's view of a problem.</p></div>
-      <div class="love reveal"><div class="ic">🤝</div><p>Working with a team: shared code, whiteboard sessions, honest feedback and celebrating together when things go well.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- MISSION -->
-<section class="mission" id="mission">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow">My mission</p>
-      <h2>Why I chose <em>medical AI</em>.</h2>
-      <p>My route here started with data. Five years as a business research analyst showed me how much good evidence improves decisions. Training in <b>public health, epidemiology and biostatistics</b> showed me where those decisions matter most: in the health and wellbeing of whole populations.</p>
-      <p>Skin cancer is one of the most common cancers worldwide, and early detection saves lives. But access to specialist care is uneven. An AI model trained on images from one hospital often fails on a photo taken in another clinic, on another device, or of another patient group. Those failures fall hardest on the communities with the least access.</p>
-      <p>My research tackles exactly that gap. I want AI that is <b>trustworthy, fair and usable wherever people need it</b>, so new technology improves health for everyone, not just for a few.</p>
-      <blockquote>“My ultimate goal is population health and wellbeing. Every model I build is a step towards it.”</blockquote>
-    </div>
-    <div class="mission-visual reveal">
-      <h3>From research to real lives</h3>
-      <ol class="chain">
-        <li><span class="n">1</span><div><b>Robust methods</b><span>Domain adaptation that keeps models accurate across devices, clinics and imaging types.</span></div></li>
-        <li><span class="n">2</span><div><b>Real-world evaluation</b><span>Testing models where they will actually be used, not only on clean benchmark data.</span></div></li>
-        <li><span class="n">3</span><div><b>Accessible early detection</b><span>Image-only AI that needs no extra metadata, so it is practical in everyday care.</span></div></li>
-        <li><span class="n">4</span><div><b>Population health &amp; wellbeing</b><span>Earlier diagnosis, fairer access and healthier communities: the end goal.</span></div></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- RESEARCH -->
-<section class="innov" id="research">
-  <div class="wrap">
-    <p class="eyebrow">Research &amp; Innovation</p>
-    <h2>New ideas, published at the <em>top</em> venues.</h2>
-    <p class="lead">I am first author on every one of my papers, at CVPR (the world's leading computer-vision conference) and MICCAI (the leading medical-imaging conference). Each paper introduces a new method aimed at a real clinical problem.</p>
-    <div class="innov-grid">
-      <div class="card reveal"><div class="ic">🧠</div><h3>CoFiDA-M</h3><p>A new teacher–student framework. It learns from clinical concepts during training, then needs <b>only the image</b> at deployment. That removes a major barrier to using AI in real clinics.</p></div>
-      <div class="card reveal"><div class="ic">🎯</div><h3>SAT-DA</h3><p>Selective Alignment Transfer: it re-weights features so models keep the diagnostic cues that matter and filter out noise from lighting, viewpoint and skin tone.</p></div>
-      <div class="card reveal"><div class="ic">🌍</div><h3>Real-world generalisation</h3><p>A systematic evaluation of how skin-lesion AI behaves when moved from dermoscopic to clinical images. It identifies where current methods break, and why.</p></div>
-    </div>
-    <div class="pubs">
-      <article class="pub reveal">
-        <div class="venue">CVPR 2026<small>Main Conference · Denver, USA</small></div>
-        <div>
-          <h3>CoFiDA-M: Concept-Aware Feature Modulation for Cross-Domain Adaptation with Image-Only Inference</h3>
-          <p class="authors"><b>Nurjahan Sultana</b>, Moi Hoon Yap, Xinqi Fan, Wenqi Lu. <i>Proc. IEEE/CVF CVPR</i>, 2026, pp. 15060–15069</p>
-          <div class="pills">
-            <span class="pill hl">★ First author · Main track</span>
-            <a class="pill" href="https://openaccess.thecvf.com/content/CVPR2026/html/Sultana_CoFiDA-M_Concept-Aware_Feature_Modulation_for_Cross-Domain_Adaptation_with_Image-Only_Inference_CVPR_2026_paper.html" target="_blank" rel="noopener">Paper ↗</a>
-            <a class="pill" href="https://arxiv.org/abs/2605.31591" target="_blank" rel="noopener">arXiv ↗</a>
-          </div>
-        </div>
-      </article>
-      <article class="pub reveal">
-        <div class="venue">MICCAI 2025<small>Daejeon, Korea</small></div>
-        <div>
-          <h3>Selective Alignment Transfer for Domain Adaptation in Skin Lesion Analysis</h3>
-          <p class="authors"><b>Nurjahan Sultana</b>, Wenqi Lu, Xinqi Fan, Moi Hoon Yap. <i>MICCAI 2025</i>, Springer LNCS</p>
-          <div class="pills">
-            <span class="pill hl">★ First author</span>
-            <a class="pill" href="https://doi.org/10.1007/978-3-032-04978-0_57" target="_blank" rel="noopener">DOI ↗</a>
-          </div>
-        </div>
-      </article>
-      <article class="pub reveal">
-        <div class="venue">CVPR 2025<small>WiCV Workshop · Nashville, USA</small></div>
-        <div>
-          <h3>Domain Adaptation for Skin Lesion: Evaluating Real-World Generalisation</h3>
-          <p class="authors"><b>Nurjahan Sultana</b>, Wenqi Lu, Xinqi Fan, Moi Hoon Yap. <i>Proc. CVPR Workshops</i>, 2025</p>
-          <div class="pills">
-            <span class="pill hl">★ First author · Oral presentation</span>
-            <span class="pill hl">🏆 US$1,800 full travel grant</span>
-            <a class="pill" href="https://doi.org/10.1109/CVPRW67362.2025.00328" target="_blank" rel="noopener">DOI ↗</a>
-          </div>
-        </div>
-      </article>
-    </div>
-    <p class="note">Earlier research experience: Research Assistant (2024), analysing and annotating MRI, CT and ultrasound images for cervical dystonia research. Interests: Medical AI · Domain Adaptation &amp; Generalisation · Multimodal Learning · Biostatistics · Public Health. Full list on <a href="https://scholar.google.com/citations?user=l7eCRLkAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a></p>
-  </div>
-</section>
-
-<!-- TEACHING -->
-<section id="teaching">
-  <div class="wrap">
-    <p class="eyebrow">Teaching &amp; Mentoring</p>
-    <h2>Teaching that builds <em>confidence</em>.</h2>
-    <p class="lead">Teaching is not a side task for me. I design and deliver my own sessions, and I care that every student leaves more confident than they arrived.</p>
-    <div class="teach-hero">
-      <div class="teach-main reveal">
-        <span class="tag">Independent Lecturer · Jan 2025 – present</span>
-        <h3>Foundation Mathematics 1 &amp; 2</h3>
-        <p>I lead my own group of about <b>100 students</b> on my own: functions, algebra, trigonometry, differentiation and integration.</p>
-        <ul class="ticks">
-          <li>Design my own lectures</li>
-          <li>Deliver lectures &amp; tutorials</li>
-          <li>Team activities &amp; discussions</li>
-          <li>Short in-class assessments</li>
-          <li>Mark exam scripts with feedback</li>
-          <li>Manage the class &amp; attendance</li>
-          <li>One-to-one student support</li>
-          <li>Write student reference letters</li>
-        </ul>
-      </div>
-      <div class="feedback reveal">
-        <div class="big">💬</div>
-        <h3>What students tell me</h3>
-        <p>My student feedback has been very positive. Students mention the clear worked examples, the interactive sessions and the one-to-one support. Seeing students grow in confidence is the most rewarding part of my week.</p>
-      </div>
-    </div>
-    <div class="teach-grid">
-      <div class="teach reveal">
-        <span class="tag">Lab Co-Lead</span>
-        <h3>Statistical Method Analysis</h3>
-        <p>BSc statistics module. I co-lead the lab for about 150 students, guiding statistical reasoning, analysis and interpretation.</p>
-        <div class="meta">👥 ~150 students · 📊 Statistics</div>
-        <a href="https://github.com/onee2505/Statistical-Method-Analysis-Bachelor" target="_blank" rel="noopener">Open materials on GitHub ↗</a>
-      </div>
-      <div class="teach reveal">
-        <span class="tag">Teaching Assistant</span>
-        <h3>Computational Thinking &amp; Coding: Python</h3>
-        <p>BSc, 30 credits. Lab tutorials on problem decomposition, data structures and algorithms in Python.</p>
-        <div class="meta">🐍 Python · 📓 Jupyter</div>
-        <a href="https://github.com/onee2505/Computational-Thinking-and-Coding-Python-" target="_blank" rel="noopener">Open materials on GitHub ↗</a>
-      </div>
-      <div class="teach reveal">
-        <span class="tag">TA &amp; Mentor</span>
-        <h3>MSc Data Science</h3>
-        <p>Computational Mathematics &amp; Statistics with R (2024): guidance, R for analysis and visualisation, and coursework marking. I also mentor MSc students on their research projects.</p>
-        <div class="meta">📈 R · 🎓 MSc mentoring</div>
-      </div>
-    </div>
-    <p class="philosophy reveal">“Good teaching turns a hard idea into ‘I can do this.’ That moment is why I teach.”</p>
-  </div>
-</section>
-
-<!-- WOMEN IN AI -->
-<section class="women" id="women">
-  <div class="wrap">
-    <p class="eyebrow">Community · Women in AI</p>
-    <h2>Opening doors, <em>together</em>.</h2>
-    <p class="lead">I moved from industry into AI research and found a community that helped me grow. Now I try to do the same for others, especially women starting out in tech. It is never too late to change direction, learn something new and share your work on a big stage.</p>
-    <div class="women-grid">
-      <div class="women-photos reveal">
-        <img src="img/wicv_cvpr2025_oral.jpg" alt="Oral presentation at WiCV, CVPR 2025">
-        <img src="img/wie_pannelist.jpg" alt="IEEE Women in Engineering panel" style="object-position:center 60%">
-        <img src="img/wicvorganiser_nashville.jpg" alt="WiCV community at CVPR 2025">
-      </div>
-      <div class="reveal">
-        <ul class="wlist">
-          <li><span class="ic">🎤</span><div><b>Oral presenter, Women in Computer Vision @ CVPR 2025</b><span>Selected for an oral talk on my first paper, in front of an international audience.</span></div></li>
-          <li><span class="ic">🏆</span><div><b>US$1,800 full travel grant from WiCV</b><span>A competitive award that supports women researchers to present at CVPR.</span></div></li>
-          <li><span class="ic">💬</span><div><b>Invited panellist, IEEE Women in Engineering</b><span>International Women's Day panel, sharing my journey with women students in tech.</span></div></li>
-          <li><span class="ic">🎓</span><div><b>Invited speaker, University of Leeds</b><span>Research talk on domain adaptation for medical AI.</span></div></li>
-          <li><span class="ic">🌱</span><div><b>Mentor and educator</b><span>Supporting 250+ students, and MSc researchers, to believe they belong in STEM.</span></div></li>
-        </ul>
-      </div>
-    </div>
-    <blockquote class="reveal">“If my journey encourages even one person to take the leap, that means more to me than any paper.”</blockquote>
-  </div>
-</section>
-
-<!-- NOW -->
-<section id="now">
-  <div class="wrap">
-    <p class="eyebrow">Right now · December 2026</p>
-    <h2>Working on several things <em>at once</em>.</h2>
-    <p class="lead">Planning, prioritising and keeping several projects moving is part of how I work.</p>
-    <div class="now-grid">
-      <div class="card reveal"><span class="tag">PhD</span><h3>Submitting my thesis</h3><p>Domain adaptation for robust skin-lesion classification across dermoscopic and clinical imaging. Submission at the end of December 2026.</p></div>
-      <div class="card secure reveal"><span class="lock">🔒</span><span class="tag">Research · Since Dec 2026</span><h3>Defence &amp; National Security AI Project</h3><p>Researcher on a UK government-funded applied machine-learning project in the defence and national-security domain, as part of a university research team. Project details are confidential.</p></div>
-      <div class="card reveal"><span class="tag">Teaching</span><h3>Leading ~100 students</h3><p>Independent lectures and tutorials in Foundation Mathematics, plus co-leading a 150-student statistics lab and supporting a Python module.</p></div>
-      <div class="card reveal"><span class="tag">Service</span><h3>Peer reviewing</h3><p>Reviewing for IEEE TMI, IEEE JBHI, IEEE Access, MICCAI, CVPR, WACV and NeurIPS workshops.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- JOURNEY -->
-<section class="journey" id="journey">
-  <div class="wrap">
-    <p class="eyebrow">My journey</p>
-    <h2>From analyst to <em>first author at CVPR</em>.</h2>
-    <p class="lead">Each step took courage and a willingness to learn, and I'm still learning.</p>
-    <div class="timeline">
-      <div class="tl reveal"><div class="when">Apr 2019 – Apr 2024</div><h3>Business Research Analyst, SAR Deals, Manchester</h3><p>Analysed sales, pricing and market data, built interactive dashboards and turned complex findings into clear recommendations for decision-makers.</p></div>
-      <div class="tl reveal"><div class="when">Sep 2022 – Dec 2023</div><h3>MSc Data Science with Distinction, Manchester Metropolitan University</h3><p>Moved into machine learning, statistics and computer vision while working.</p></div>
-      <div class="tl big reveal"><div class="when">Jan 2024</div><h3>Started PhD in Computer Vision &amp; Medical AI</h3><p>Began research on domain adaptation for real-world skin-cancer detection.</p></div>
-      <div class="tl reveal"><div class="when">Mar – May 2024</div><h3>Research Assistant, Cervical Dystonia Imaging</h3><p>Analysed and annotated MRI, CT and ultrasound scans to support the development of diagnostic tools.</p></div>
-      <div class="tl reveal"><div class="when">Aug 2024</div><h3>Clinical dermatoscopy training</h3><p>Attended the Skin Cancer Symposium training to understand how clinicians read skin lesions.</p></div>
-      <div class="tl reveal"><div class="when">Sep 2024</div><h3>Teaching Assistant, MSc Data Science</h3><p>Computational mathematics, statistics and R programming.</p></div>
-      <div class="tl big reveal"><div class="when">Jan 2025</div><h3>Independent lecturer, Foundation Mathematics</h3><p>Started designing and delivering my own lectures and tutorials for about 100 students.</p></div>
-      <div class="tl reveal"><div class="when">Apr 2025</div><h3>Peer reviewer for IEEE journals and top conferences</h3><p>IEEE TMI, JBHI, Access, MICCAI, CVPR, WACV and NeurIPS workshops.</p></div>
-      <div class="tl big reveal"><div class="when">Jun 2025</div><h3>Oral presentation and US$1,800 full travel grant, WiCV @ CVPR 2025</h3><p>My first paper, presented as an oral talk in Nashville.</p></div>
-      <div class="tl big reveal"><div class="when">Sep 2025</div><h3>First-author paper at MICCAI 2025, Daejeon, Korea</h3><p>Presented SAT-DA at the leading medical-imaging conference, alongside the ISIC skin-imaging community.</p></div>
-      <div class="tl big reveal"><div class="when">Jun 2026</div><h3>First-author paper at CVPR 2026 main conference, Denver</h3><p>CoFiDA-M accepted to the main track of the world's top computer-vision conference.</p></div>
-      <div class="tl big reveal"><div class="when">Dec 2026</div><h3>National-security AI research and thesis submission</h3><p>Joined a confidential UK defence &amp; national-security AI research project, and submitting my PhD thesis.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- MOMENTS -->
-<section id="moments">
-  <div class="wrap">
-    <p class="eyebrow">Moments</p>
-    <h2>Presenting, learning and connecting.</h2>
-    <p class="lead">Click any photo to enlarge.</p>
-    <div class="gallery">
-      <figure class="g w2 h2"><img src="img/cvpr2026.jpg" alt="" loading="lazy"><figcaption>Presenting CoFiDA-M at CVPR 2026<small>Main conference · Denver, USA</small></figcaption></figure>
-      <figure class="g h2"><img src="img/miccai2025.jpg" alt="" loading="lazy"><figcaption>My MICCAI 2025 poster<small>Daejeon, Korea</small></figcaption></figure>
-      <figure class="g"><img src="img/wicv_cvpr2025_oral.jpg" alt="" loading="lazy"><figcaption>Oral talk at WiCV<small>CVPR 2025 · Nashville</small></figcaption></figure>
-      <figure class="g"><img src="img/leeds_talk.jpg" alt="" loading="lazy" style="object-position:center 30%"><figcaption>Invited research talk<small>University of Leeds</small></figcaption></figure>
-      <figure class="g w2"><img src="img/10th_isic_collaboration_south_korea.jpg" alt="" loading="lazy"><figcaption>With the ISIC community at MICCAI 2025<small>Daejeon, Korea</small></figcaption></figure>
-      <figure class="g"><img src="img/wie_pannelist.jpg" alt="" loading="lazy" style="object-position:center 60%"><figcaption>IEEE Women in Engineering panellist<small>International Women's Day</small></figcaption></figure>
-      <figure class="g"><img src="img/wicvorganiser_nashville.jpg" alt="" loading="lazy"><figcaption>With the WiCV community<small>CVPR 2025 · Nashville</small></figcaption></figure>
-      <figure class="g w2"><img src="img/cvprposter2026.jpg" alt="" loading="lazy"><figcaption>CoFiDA-M poster<small>CVPR 2026</small></figcaption></figure>
-      <figure class="g"><img src="img/daejeon_miccai2025_main_conf.jpg" alt="" loading="lazy"><figcaption>MICCAI 2025 main conference<small>Daejeon, Korea</small></figcaption></figure>
-      <figure class="g"><img src="img/skin_cancer_symposium_training_2024.jpg" alt="" loading="lazy"><figcaption>Dermatoscopy training<small>Skin Cancer Symposium 2024</small></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- RECOGNITION & SKILLS -->
-<section style="padding-top:20px">
-  <div class="wrap">
-    <div class="two">
-      <div class="reveal">
-        <p class="eyebrow">Recognition &amp; Training</p>
-        <h2>Always learning.</h2>
-        <ul class="list">
-          <li><span class="ic">🏆</span><div><b>WiCV @ CVPR 2025 Full Travel Grant (US$1,800)</b><span class="s">Women in Computer Vision, Nashville</span></div></li>
-          <li><span class="ic">🎓</span><div><b>MSc Data Science with Distinction</b><span class="s">Manchester Metropolitan University</span></div></li>
-          <li><span class="ic">🩺</span><div><b>Comprehensive Training in Public Health, Epidemiology &amp; Biostatistics</b><span class="s">Certification</span></div></li>
-          <li><span class="ic">📐</span><div><b>Regression Analysis Fundamentals</b><span class="s">Certification</span></div></li>
-          <li><span class="ic">👁️</span><div><b>Computer Vision Essential Training: Deep Learning for Image Classification</b><span class="s">Certification</span></div></li>
-          <li><span class="ic">🔍</span><div><b>Peer reviewer, 10+ verified reviews</b><span class="s">Web of Science ResearcherID NAZ-4138-2025</span></div></li>
-        </ul>
-      </div>
-      <div class="reveal">
-        <p class="eyebrow">Toolkit</p>
-        <h2>How I get things done.</h2>
-        <div class="skill-group"><h3>Research</h3><div class="chips"><span class="chip">Medical Image Analysis</span><span class="chip">Domain Adaptation</span><span class="chip">Domain Generalisation</span><span class="chip">Deep Learning</span><span class="chip">Multimodal Learning</span><span class="chip">Knowledge Distillation</span><span class="chip">Biostatistics</span><span class="chip">Public Health</span></div></div>
-        <div class="skill-group"><h3>Code &amp; Tools</h3><div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">R</span><span class="chip">Jupyter</span><span class="chip">Google Colab</span><span class="chip">Git &amp; GitHub</span><span class="chip">Interactive Dashboards</span><span class="chip">APIs &amp; Large Datasets</span></div></div>
-        <div class="skill-group"><h3>Ways of working</h3><div class="chips"><span class="chip">Collaborative coding</span><span class="chip">Multi-tasking</span><span class="chip">Lecture design</span><span class="chip">Mentoring</span><span class="chip">Science communication</span><span class="chip">Stakeholder reporting</span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <p class="eyebrow" style="color:var(--gold)">Get in touch</p>
-  <h2>Let's build healthier futures, together.</h2>
-  <p class="lead">I welcome conversations about research collaborations, postdoctoral opportunities in real-world healthcare AI, teaching, and supporting women in STEM.</p>
-  <a class="btn btn-primary" href="mailto:nurjahan.sultana@stu.mmu.ac.uk">✉ nurjahan.sultana@stu.mmu.ac.uk</a>
-  <div class="socials">
-    <a href="https://www.linkedin.com/in/nurjahan-s-442143257/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.640-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.730V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-    <a href="https://github.com/onee2505" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.200-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
-    <a href="https://scholar.google.com/citations?user=l7eCRLkAAAAJ&hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5.24 13.77 0 9.5 12 0l12 9.5-5.24 4.27C17.62 11.17 15 9.33 12 9.330s-5.62 1.84-6.76 4.44zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>Google Scholar</a>
-    <a href="https://orcid.org/0009-0006-7775-1285" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM7.37 4.38a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zm-.72 3.05h1.44v10.03H6.65V7.43zm3.56 0h3.9c3.72 0 5.35 2.65 5.35 5.02 0 2.57-2.02 5.02-5.33 5.02h-3.92V7.43zm1.44 1.3v7.43h2.3c3.26 0 4.01-2.48 4.01-3.71 0-2.02-1.29-3.72-4.1-3.72h-2.21z"/></svg>ORCID</a>
-  </div>
-</section>
-
-<footer>© 2026 Nurjahan Sultana · Manchester, UK</footer>
-
-<div class="lightbox" id="lb"><button class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
-
+<div class="lightbox" id="lb"><button aria-label="Close">×</button><img alt=""><p></p></div>
 <script>
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10));
-document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('open')));
-const words=['community.','clinic.','device.','patient.'];let wi=0;const rot=document.getElementById('rot');
-setInterval(()=>{wi=(wi+1)%words.length;rot.style.opacity=0;setTimeout(()=>{rot.textContent=words[wi];rot.style.opacity=1},250)},2600);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbTxt=lb.querySelector('p');
-document.querySelectorAll('.g').forEach(g=>g.addEventListener('click',()=>{lbImg.src=g.querySelector('img').src;lbTxt.textContent=g.querySelector('figcaption').innerText.replace('\n',' · ');lb.classList.add('open')}));
-lb.addEventListener('click',e=>{if(e.target!==lbImg)lb.classList.remove('open')});
+const lb=document.getElementById('lb'),li=lb.querySelector('img'),lt=lb.querySelector('p');
+document.querySelectorAll('.photos figure').forEach(f=>f.addEventListener('click',()=>{li.src=f.querySelector('img').src;lt.textContent=f.querySelector('figcaption').textContent;lb.classList.add('open')}));
+lb.addEventListener('click',e=>{if(e.target!==li)lb.classList.remove('open')});
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
 </script>
 </body>
